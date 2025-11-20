@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Dashboard - Tasknory</title>
+    <link rel="stylesheet" href="../assets/css/client.css" />
+    <link rel="stylesheet" href="../assets/css/freelancer-profile.css" />
+    <style>
+      /* ┌─────────────────────────────────────────────────┐
+   │                 BADGES STYLING                  │
+   └─────────────────────────────────────────────────┘ */
+
+/* Badge Container */
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  align-items: center;
+}
+
+/* Base Badge Styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.badge:hover::before {
+  left: 100%;
+}
+
+/* Priority Levels - Highest to Lowest */
+
+/* 1. LADDER BADGE (Highest Priority) */
+/* 1. LADDER BADGE (Highest Priority) */
+.ladder-badge {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #000000 !important;
+  border-color: #FFA500;
+  box-shadow: 0 4px 12px rgba(255, 165, 0, 0.3);
+  font-size: 0.7rem;
+  padding: var(--space-2) var(--space-4);
+  position: relative;
+  -webkit-text-fill-color: #000000 !important;
+  text-fill-color: #000000 !important;
+  border-radius: 20px;
+}
+
+
+/* 2. Tasknory CHOICE (High Priority) */
+.badge.choice {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+  color: white;
+  border-color: #60A5FA;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.badge.choice::before {
+  content: '⭐';
+  margin-right: var(--space-2);
+  font-size: 0.8rem;
+}
+
+/* 3. Tasknory PARTNER (Medium-High Priority) */
+.badge.partner {
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+  color: white;
+  border-color: #34D399;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.badge.partner::before {
+  content: '🤝';
+  margin-right: var(--space-2);
+  font-size: 0.8rem;
+}
+
+/* 4. ACHIEVEMENT BADGES (Medium Priority) */
+.badge:not(.ladder-badge):not(.choice):not(.partner):not(.verified) {
+  background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.badge:not(.ladder-badge):not(.choice):not(.partner):not(.verified)::before {
+  content: '🏆';
+  margin-right: var(--space-2);
+  font-size: 0.8rem;
+}
+
+/* 5. VERIFIED SKILL BADGE (Lowest Priority) */
+.badge.verified {
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+  color: white;
+  border: none;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  margin-left: var(--space-2);
+}
+
+.badge.verified::before {
+  content: '✓';
+  margin-right: 2px;
+  font-size: 0.6rem;
+}
+
+/* Badge Stacking and Layout */
+.profile-info .badge-container {
+  order: 2;
+  margin-top: var(--space-2);
+}
+
+.profile-info h1 .ladder-badge {
+  vertical-align: middle;
+  margin-left: var(--space-3);
+}
+
+/* Responsive Badge Layout */
+@media (max-width: 768px) {
+  .badge-container {
+    gap: var(--space-1);
+  }
+  
+  .badge {
+    font-size: 0.7rem;
+    padding: var(--space-1) var(--space-2);
+  }
+  
+  .ladder-badge {
+    font-size: 0.65rem;
+    padding: var(--space-1) var(--space-3);
+  }
+  
+  .badge.verified {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+  }
+}
+
+/* Light Theme Adjustments */
+[data-theme="light"] .badge:not(.ladder-badge):not(.choice):not(.partner):not(.verified) {
+  background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+/* Badge Animation on Load */
+@keyframes badgePop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.badge {
+  animation: badgePop 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stagger animations for multiple badges */
+.badge-container .badge:nth-child(1) { animation-delay: 0.1s; }
+.badge-container .badge:nth-child(2) { animation-delay: 0.2s; }
+.badge-container .badge:nth-child(3) { animation-delay: 0.3s; }
+.badge-container .badge:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+  </head>
+  <body>
+    <!-- ┌------------- SIDEBAR NAV -------------┐ -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h1 class="logo">Tasknory</h1>
+      </div>
+
+      <!-- Add this right after .sidebar-head -->
+      <div class="theme-toggle-container">
+        <button
+          id="themeToggle"
+          class="theme-toggle-btn"
+          aria-label="Toggle theme"
+        >
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+      </div>
+
+      
+      <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link"><span class="label">Dashboard</span></a></li>
+            <li><a href="post-job.html" class="nav-link"><span class="label">Post Job</span></a></li>
+            <li><a href="matches.html" class="nav-link active"><span class="label">Matches</span></a></li>
+            <li><a href="hires.html" class="nav-link"><span class="label">My Hires</span></a></li>
+            <li><a href="milestone-reviews.html" class="nav-link"><span class="label">Milestone Job Submissions</span></a></li>
+            <li><a href="pending-reviews.html" class="nav-link"><span class="label">Single Job Submissions</span></a></li>
+            <li><a href="wallet.html" class="nav-link"><span class="label">Wallet</span></a></li>
+            <li><a href="notifications.html" class="nav-link"><span class="label">Notifications</span></a></li>
+            <li><a href="contact-support.html" class="nav-link"><span class="label">Support</span></a></li>
+            <li><a href="settings.html" class="nav-link"><span class="label">Settings</span></a></li>
+            <li class="nav-item"><a href="#" class="nav-link logout"><span>Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- ┌------------- MAIN CONTENT WRAPPER -------------┐ -->
+    <div class="main-wrapper" id="mainWrapper">
+      <header class="top-header">
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="header-content">
+          <h1>My Matched Freelancers</h1>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+        <!-- Matches Section -->
+        <!-- Matches Section -->
+        <section class="dashboard-section">
+          <!-- Header -->
+          <div class="profile-header">
+            <img
+              id="profilePicture"
+              src="../assets/images/default-avatar.png"
+              alt="Profile Picture"
+              class="profile-img"
+            />
+            <div class="profile-info">
+              <h1 id="freelancerName">Freelancer Name</h1>
+              <h2 id="freelancerName"></h2>
+<div id="badgeContainer" class="badge-container"></div>
+<div id="freelancerAchievements"></div>
+
+
+              <p>
+                <strong>Language:</strong>
+                <span id="freelancerLanguage">-</span>
+              </p>
+              <p>
+                <strong>Communication Style:</strong>
+                <span id="freelancerTone">-</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Skills Section -->
+          <div class="skills-section">
+            <h2>Skills</h2>
+            <ul id="freelancerSkills">
+              <li>No skills available</li>
+            </ul>
+          </div>
+
+          <div id="projectsList" class="contracts-section">
+            <!-- Completed contracts will load here -->
+          </div>
+
+          <!-- Actions -->
+          <div class="profile-actions">
+            <button onclick="window.history.back()" class="btn btn-secondary">
+              Back
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu functionality
+      document.addEventListener("DOMContentLoaded", function () {
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const sidebar = document.getElementById("sidebar");
+  const mainWrapper = document.getElementById("mainWrapper");
+
+  if (mobileMenuBtn && sidebar) {
+    mobileMenuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      sidebar.classList.toggle("mobile-open");
+      mobileMenuBtn.classList.toggle("active");
+    });
+
+    // Close sidebar when clicking outside
+    document.addEventListener("click", function (e) {
+      if (sidebar.classList.contains("mobile-open")) {
+        // Check if click is outside sidebar AND not on mobile menu button
+        if (!sidebar.contains(e.target) && e.target !== mobileMenuBtn && !mobileMenuBtn.contains(e.target)) {
+          sidebar.classList.remove("mobile-open");
+          mobileMenuBtn.classList.remove("active");
+        }
+      }
+    });
+
+    // Prevent sidebar clicks from closing the sidebar
+    sidebar.addEventListener("click", function (e) {
+      e.stopPropagation();
+    });
+
+    // Close sidebar when clicking on nav links (optional)
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        sidebar.classList.remove("mobile-open");
+        mobileMenuBtn.classList.remove("active");
+      });
+    });
+  }
+});
+    </script>
+    <script src="../assets/js/client.js" type="module"></script>
+    <script src="../assets/js/freelancer-profile.js" type="module"></script>
+  </body>
+</html>

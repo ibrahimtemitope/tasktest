@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Projects - Tasknory</title>
+    <link rel="stylesheet" href="../assets/css/freelancer.css" />
+    <link rel='stylesheet' href='../assets/css/freelancer/deadline.css' />
+  </head>
+  <body>
+    <!-- ┌------------- SIDEBAR NAV -------------┐ -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h1 class="logo">Tasknory</h1>
+        <!-- Remove the hamburger from sidebar for desktop -->
+      </div>
+
+            <div class="theme-toggle-container">
+        <button
+          id="themeToggle"
+          class="theme-toggle-btn"
+          aria-label="Toggle theme"
+        >
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+      </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link"><span class="label">Dashboard</span></a></li>
+            <li><a href="skills.html" class="nav-link"><span class="label">Skills</span></a></li>
+            <li><a href="matches.html" class="nav-link"><span class="label">Matched Jobs</span></a></li>
+            <li><a href="hires.html" class="nav-link active"><span class="label">Projects</span></a></li>
+            <li><a href="final-submissions.html" class="nav-link"><span class="label">Single Job Submissions</span></a></li>
+            <li><a href="milestones.html" class="nav-link"><span class="label">Milestone Job Submissions</span></a></li>
+            <li><a href="wallet.html" class="nav-link"><span class="label">Wallet</span></a></li>
+            <li><a href="settings.html" class="nav-link"><span class="label">Settings</span></a></li>
+            <li><a href="contact-support.html" class="nav-link"><span class="label">Support</span></a></li>
+            <li class="nav-footer"><a href="login.html" class="nav-link logout"></a><span class="label">Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- ┌------------- MAIN CONTENT WRAPPER -------------┐ -->
+    <div class="main-wrapper" id="mainWrapper">
+      <!-- ADD THIS MOBILE HEADER -->
+      <header class="top-header">
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="header-content">
+          <h1>My Projects</h1>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+        <!-- Your existing content here -->
+
+        <section class="dashboard-section">
+          <div class="section-header">
+            <h2>My Projects</h2>
+          </div>
+          <div class="hires-grid" id="hiresList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- REPLACE YOUR SCRIPT WITH THIS -->
+    <script>
+      // Mobile menu functionality - SIMPLE FIXED VERSION
+// Mobile menu functionality - IMPROVED VERSION
+document.addEventListener("DOMContentLoaded", function () {
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const sidebar = document.getElementById("sidebar");
+    
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            sidebar.classList.toggle("mobile-open");
+            mobileMenuBtn.classList.toggle("active");
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener("click", function (e) {
+            if (sidebar.classList.contains("mobile-open")) {
+                // Check if click is outside sidebar AND not on mobile menu button
+                if (!sidebar.contains(e.target) && e.target !== mobileMenuBtn && !mobileMenuBtn.contains(e.target)) {
+                    sidebar.classList.remove("mobile-open");
+                    mobileMenuBtn.classList.remove("active");
+                }
+            }
+        });
+
+        // Prevent sidebar clicks from closing the sidebar
+        sidebar.addEventListener("click", function (e) {
+            e.stopPropagation();
+        });
+
+        // Close sidebar when clicking on nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove("mobile-open");
+                mobileMenuBtn.classList.remove("active");
+            });
+        });
+    }
+});
+    </script>
+
+    <script src="../assets/js/freelancer.js" type="module"></script>
+  </body>
+</html>
